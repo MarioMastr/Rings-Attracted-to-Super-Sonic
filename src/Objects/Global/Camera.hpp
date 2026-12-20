@@ -1,5 +1,6 @@
 #pragma once
 #include "Game.hpp"
+#include "Mod.hpp"
 
 using namespace RSDK;
 
@@ -37,7 +38,7 @@ struct Camera : GameObject::Entity {
     // Entity Variables
     // ----------------
 
-    StateMachine<Camera> state;
+    CStateMachine<Camera> state;
     Entity *target;
     int32 screenID;
     Vector2 center;

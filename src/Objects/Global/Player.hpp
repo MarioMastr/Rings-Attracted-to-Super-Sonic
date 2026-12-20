@@ -1,5 +1,6 @@
 #pragma once
 #include "Game.hpp"
+#include "Mod.hpp"
 
 #include "Camera.hpp"
 
@@ -284,7 +285,7 @@ struct Player : GameObject::Entity {
         int32 raySwoopTimer;
         int32 rayDiveTimer;
         bool32 gotHit[PLAYER_COUNT];
-        StateMachine<Player> configureGhostCB;
+        CStateMachine<Player> configureGhostCB;
         bool32 (*canSuperCB)(bool32 isHUD);
         int32 superDashCooldown;
 #else
@@ -380,9 +381,9 @@ struct Player : GameObject::Entity {
     // Entity Variables
     // ----------------
 
-    StateMachine<Player> state;
-    StateMachine<Player> nextAirState;
-    StateMachine<Player> nextGroundState;
+    CStateMachine<Player> state;
+    CStateMachine<Player> nextAirState;
+    CStateMachine<Player> nextGroundState;
     Camera *camera;
     Animator animator;
     Animator tailAnimator;
@@ -451,9 +452,9 @@ struct Player : GameObject::Entity {
     int32 sensorY;
     Vector2 moveLayerPosition;
 #if MANIA_USE_PLUS
-    StateMachine<Player> stateInputReplay;
+    CStateMachine<Player> stateInputReplay;
 #endif
-    StateMachine<Player> stateInput;
+    CStateMachine<Player> stateInput;
     int32 controllerID;
     int32 controlLock;
     bool32 up;
@@ -464,8 +465,8 @@ struct Player : GameObject::Entity {
     bool32 jumpHold;
     bool32 applyJumpCap;
     int32 jumpAbilityState;
-    StateMachine<Player> stateAbility;
-    StateMachine<Player> statePeelout;
+    CStateMachine<Player> stateAbility;
+    CStateMachine<Player> statePeelout;
     int32 flyCarryTimer;
     Vector2 flyCarrySidekickPos;
     Vector2 flyCarryLeaderPos;

@@ -1,5 +1,6 @@
 #pragma once
 #include "Game.hpp"
+#include "Mod.hpp"
 
 #include "Player.hpp"
 
@@ -51,8 +52,8 @@ struct Ring : GameObject::Entity {
     // Entity Variables
     // ----------------
 
-    StateMachine<Ring> state;
-    StateMachine<Ring> stateDraw;
+    CStateMachine<Ring> state;
+    CStateMachine<Ring> stateDraw;
     RingTypes type;
     ManiaPlaneFilterTypes planeFilter;
     int32 ringAmount;

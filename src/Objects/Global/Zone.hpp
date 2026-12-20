@@ -1,5 +1,6 @@
 #pragma once
 #include "Game.hpp"
+#include "Mod.hpp"
 
 using namespace RSDK;
 
@@ -57,9 +58,9 @@ struct Zone : GameObject::Entity {
 
     struct Static : GameObject::Static {
         int32 actID;
-        StateMachine<Zone> stageFinishCallback;
+        CStateMachine<Zone> stageFinishCallback;
         bool32 shouldRecoverPlayers; // a little misleading, forces the player on-screen before an act transition if enabled
-        StateMachine<Zone> vsSwapCB[0x10];
+        CStateMachine<Zone> vsSwapCB[0x10];
         int32 vsSwapCBCount;
 #if MANIA_USE_PLUS
         int32 playerSwapEnabled[PLAYER_COUNT];
@@ -91,7 +92,7 @@ struct Zone : GameObject::Entity {
         int32 autoScrollSpeed;
         bool32 setATLBounds;
         bool32 gotTimeOver;
-        StateMachine<Zone> timeOverCallback;
+        CStateMachine<Zone> timeOverCallback;
         uint16 collisionLayers;
         uint16 fgLayer[2]; // { lowPriority, highPriority }
         uint16 moveLayer;
@@ -122,8 +123,8 @@ struct Zone : GameObject::Entity {
     // Entity Variables
     // ----------------
 
-    StateMachine<Zone> state;
-    StateMachine<Zone> stateDraw;
+    CStateMachine<Zone> state;
+    CStateMachine<Zone> stateDraw;
     int32 screenID;
     int32 timer;
     int32 fadeSpeed;
