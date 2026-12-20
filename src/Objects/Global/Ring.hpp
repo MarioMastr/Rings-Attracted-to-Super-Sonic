@@ -100,8 +100,8 @@ struct Ring : GameObject::Entity {
 
     bool32 State_Attracted_Hook(bool32 skipped);
 #if RETRO_MOD_LOADER_VER == 2
-    bool32 Ring_State_Normal_Hook(bool32 skipped);
-    bool32 Ring_State_Lost_Hook(bool32 skipped);
+    bool32 State_Normal_Hook(bool32 skipped);
+    bool32 State_Lost_Hook(bool32 skipped);
 #elif RETRO_MOD_LOADER_VER == 3
     DECLARE_GAME_FUNC_HOOK("Ring_Collect", Collect_Hook, void);
 #endif

@@ -80,7 +80,25 @@ bool32 Ring::State_Attracted_Hook(bool32 skipped)
 }
 
 #if RETRO_MOD_LOADER_VER == 2
-bool32 Ring::State_Normal_Lost_Hook(bool32 skipped)
+bool32 Ring::State_Normal_Hook(bool32 skipped)
+{
+    foreach_active(Player, player)
+    {
+        if (!this->state.Matches(&Ring::State_Attracted) && player->superState == Player::SUPERSTATE_SUPER
+                 && this->CheckCollisionTouchCircle(TO_FIXED(80), player, TO_FIXED(1))) {
+            this->drawPos.x    = 0;
+            this->state.Set(&Ring::State_Attracted);
+            this->stateDraw.Set(&Ring::Draw_Normal);
+            this->active       = ACTIVE_NORMAL;
+            this->storedPlayer = player;
+            foreach_return true;
+        }
+    }
+
+    return false;
+}
+
+bool32 Ring::State_Lost_Hook(bool32 skipped)
 {
     foreach_active(Player, player)
     {
