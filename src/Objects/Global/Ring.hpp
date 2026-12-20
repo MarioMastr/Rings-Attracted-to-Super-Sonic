@@ -84,8 +84,8 @@ struct Ring : GameObject::Entity {
 
     static inline void (Ring::*State_Attracted)() = nullptr;
 #if RETRO_MOD_LOADER_VER == 2
-    static inline void (Ring::*Ring_State_Normal)() = nullptr;
-    static inline void (Ring::*Ring_State_Lost)() = nullptr;
+    static inline void (Ring::*State_Normal)() = nullptr;
+    static inline void (Ring::*State_Lost)() = nullptr;
 #endif
 
     // ------------------

@@ -2,6 +2,10 @@ cmake_minimum_required(VERSION 3.10)
 
 project(RingsAttractedToSuperSonic)
 
+if (CMAKE_COMPILER_IS_GNUCC)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fpermissive")
+endif ()
+
 set(MOD_NAME ${PROJECT_NAME} CACHE STRING "The name of the mod")
 set(OUTPUT_NAME ${MOD_NAME} CACHE STRING "The name of the built library")
 
@@ -68,7 +72,14 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${GAMEAPI}/CPP/GameAPI/
 )
 
-set_target_properties(${PROJECT_NAME} PROPERTIES OUTPUT_NAME ${OUTPUT_NAME})
+set_target_properties(
+    ${PROJECT_NAME}
+    PROPERTIES
+    OUTPUT_NAME ${OUTPUT_NAME}
+    CXX_STANDARD 17
+    CXX_STANDARD_REQUIRED ON
+    CXX_EXTENSIONS OFF
+)
 
 if(ANDROID)
     set_target_properties(${PROJECT_NAME} PROPERTIES PREFIX "lib")
@@ -85,7 +96,12 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 	MANIA_FIRST_RELEASE=$<BOOL:${MANIA_FIRST_RELEASE}>
 	GAME_VERSION=${GAME_VERSION}
 	GAME_TYPE=1
+    GAME_CUSTOMLINKLOGIC=1
 )
+
+if (MSVC)
+    target_link_options(${MOD_NAME} PRIVATE /OPT:NOICF)
+endif ()
     
 unset(MOD_NAME CACHE)
 unset(OUTPUT_NAME CACHE)

@@ -10,8 +10,9 @@ DLLExport bool32 LinkModLogic(EngineInfo *info, const char *id);
 
 using namespace GameLogic;
 
-void InitModAPI(void)
+void LinkGameLogic(EngineInfo *info [[maybe_unused]])
 {
+    globals = Mod::GetGlobals<GlobalVariables>();
 
     Ring::State_Attracted = Mod::PublicFunctions::Get(nullptr, "Ring_State_Attracted");
     Ring::Draw_Normal = Mod::PublicFunctions::Get(nullptr, "Ring_Draw_Normal");
@@ -32,17 +33,13 @@ void InitModAPI(void);
 
 bool32 LinkModLogic(EngineInfo *info, const char *id)
 {
-#if MANIA_USE_PLUS
+	Mod::modID = id;
+
+#if RETRO_REV02
     LinkGameLogicDLL(info);
 #else
     LinkGameLogicDLL(*info);
 #endif
-
-    globals = Mod::GetGlobals<GlobalVariables>();
-
-	Mod::modID = id;
-
-    InitModAPI();
 
     return true;
 }
